@@ -1,5 +1,5 @@
 import { animate, motion, useMotionValue, useTransform } from 'framer-motion';
-import { Archive, Bookmark, FileText, Star, VolumeX } from 'lucide-react';
+import { Archive, Bookmark, FileText, Star, Users, VolumeX } from 'lucide-react';
 import { useRef, useState } from 'react';
 
 /* ── Relationship state ─────────────────────────────────────────── */
@@ -142,48 +142,58 @@ function ChatItem({
             ? { background: 'rgba(74,159,255,0.08)', border: '1px solid rgba(74,159,255,0.16)' }
             : { background: 'transparent', border: '1px solid transparent' }}
         >
-          {/* Avatar */}
-          <div className="relative shrink-0">
-            <div
-              className="flex h-[40px] w-[40px] items-center justify-center rounded-full font-['Space_Grotesk'] text-[13px] font-bold text-white"
-              style={{ background: isTeam ? 'linear-gradient(135deg, #4C1D95, #7C3AED)' : grad(company) }}
-            >
-              {initials}
-            </div>
-            {/* State dot */}
-            {!isTeam && (
-              <span className="absolute bottom-0 right-0 h-2.5 w-2.5 rounded-full ring-2 ring-(--ui-panel)"
-                style={{ background: cfg.color }} />
-            )}
-            {/* Unread badge */}
-            {unread > 0 && (
-              <span className="absolute -right-1 -top-1 flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-[#1871D8] px-1 text-[9px] font-bold text-(color:--ui-t1)">
-                {unread}
-              </span>
-            )}
+          {/* Avatar — neutro (la marca ya aporta el color); el estado va en la etiqueta */}
+          <div
+            className="flex h-[44px] w-[44px] shrink-0 items-center justify-center rounded-full font-['Space_Grotesk'] text-[13px] font-bold"
+            style={{
+              background: 'var(--ui-s2)',
+              border: '1px solid var(--ui-s3)',
+              color: isTeam ? 'var(--ui-t2)' : 'var(--ui-t1)',
+            }}
+          >
+            {isTeam ? <Users className="h-[18px] w-[18px]" /> : initials}
           </div>
 
           {/* Content */}
           <div className="min-w-0 flex-1">
-            {/* Row 1: name + time */}
+            {/* Row 1: name + time (acento si hay no leídos) */}
             <div className="flex items-center justify-between gap-2">
               <div className="flex min-w-0 items-center gap-1.5">
-                <p className={`truncate text-[13px] leading-tight ${
-                  isActive ? 'font-bold text-(color:--ui-t1)' : unread > 0 ? 'font-bold text-(color:--ui-t1)' : 'font-semibold text-(color:--ui-t1)'
-                }`}>
+                <p className="truncate text-[14px] font-semibold leading-tight text-(color:--ui-t1)">
                   {company}
                 </p>
                 {isFavorite && <Star className="h-2.5 w-2.5 shrink-0 fill-amber-400 text-amber-400" />}
               </div>
-              <p className="shrink-0 text-[11px] text-(color:--ui-t3)">{lastInteraction}</p>
+              <p className={`shrink-0 text-[11px] ${unread > 0 ? 'font-semibold' : ''}`}
+                style={{ color: unread > 0 ? 'var(--ui-accent-text)' : 'var(--ui-t2)' }}>
+                {lastInteraction}
+              </p>
             </div>
 
-            {/* Row 2: last message */}
-            <p className={`mt-0.5 line-clamp-1 text-[12px] leading-snug ${
-              unread > 0 ? 'text-(color:--ui-t2)' : 'text-(color:--ui-t3)'
-            }`}>
-              {prefix}{msgText || [sector, contact].filter(Boolean).join(' · ')}
-            </p>
+            {/* Row 2: último mensaje + contador de no leídos */}
+            <div className="mt-0.5 flex items-center gap-2">
+              <p className={`line-clamp-1 flex-1 text-[12.5px] leading-snug ${
+                unread > 0 ? 'font-medium text-(color:--ui-t1)' : 'text-(color:--ui-t3)'
+              }`}>
+                {prefix}{msgText || [sector, contact].filter(Boolean).join(' · ')}
+              </p>
+              {unread > 0 && (
+                <span
+                  aria-label={`${unread} sin leer`}
+                  className="flex h-[18px] min-w-[18px] shrink-0 items-center justify-center rounded-full bg-[#1871D8] px-1.5 text-[10px] font-bold tabular-nums text-white">
+                  {unread}
+                </span>
+              )}
+            </div>
+
+            {/* Row 3: etapa de la alianza */}
+            {!isTeam && (
+              <span className="mt-1.5 inline-flex items-center gap-1.5 rounded-full px-2 py-0.5 text-[10.5px] font-semibold"
+                style={{ background: `${cfg.color}1F`, color: cfg.color }}>
+                <span className="h-1.5 w-1.5 rounded-full" style={{ background: cfg.color }} />
+                {cfg.label}
+              </span>
+            )}
           </div>
         </div>
       </motion.div>

@@ -66,21 +66,6 @@ const MEMBER_STATUS = {
 };
 
 /* ──────────────────────────────────────────────────────────────────
-   AI NOTICE — minimal single-line banner
-─────────────────────────────────────────────────────────────────── */
-function AiNotice({ onOpen }) {
-  return (
-    <button type="button" onClick={onOpen}
-      className="mx-4 mb-3 flex items-center gap-2.5 rounded-[10px] px-3 py-2.5 text-left transition hover:brightness-110 w-auto"
-      style={{ background: 'rgba(74,159,255,0.07)', border: '1px solid rgba(74,159,255,0.14)' }}>
-      <Zap className="h-3.5 w-3.5 shrink-0 text-(color:--ui-accent-text)" />
-      <p className="flex-1 text-[12px] text-(color:--ui-t2) truncate">Luna Beauty respondió tu propuesta</p>
-      <span className="shrink-0 text-[10px] font-bold text-(color:--ui-accent-text)">Ver →</span>
-    </button>
-  );
-}
-
-/* ──────────────────────────────────────────────────────────────────
    TEAM COMPLETION BAR
 ─────────────────────────────────────────────────────────────────── */
 function TeamCompletionBar({ members, onManage }) {
@@ -510,9 +495,9 @@ function ChatList({
         <h2 className="font-['Space_Grotesk'] text-[18px] font-bold text-(color:--ui-t1)">Mensajes</h2>
         <div className="flex items-center gap-2">
           {onOpenAllianceRoom && (
-            <button type="button" onClick={onOpenAllianceRoom} title="Alliance Room"
-              className="flex h-8 w-8 items-center justify-center rounded-full transition hover:bg-(--ui-s1)"
-              style={{ color: 'var(--ui-t3)' }}>
+            <button type="button" onClick={onOpenAllianceRoom} title="Sala de alianza (videollamada)" aria-label="Sala de alianza"
+              className="flex h-9 w-9 items-center justify-center rounded-full transition hover:bg-(--ui-s1)"
+              style={{ color: 'var(--ui-t2)' }}>
               <Video className="h-4 w-4" />
             </button>
           )}
@@ -549,7 +534,7 @@ function ChatList({
           {SEGMENTS.find(s => s.key === activeSegment)?.label}
           <ChevronDown className={`h-3.5 w-3.5 transition-transform ${filterOpen ? 'rotate-180' : ''}`} style={{ color: 'var(--ui-t3)' }} />
         </button>
-        <span className="text-[11px]" style={{ color: 'var(--ui-t3)' }}>
+        <span className="text-[11px]" style={{ color: 'var(--ui-t2)' }}>
           {filtered.length} {filtered.length === 1 ? 'chat' : 'chats'}
         </span>
 
@@ -583,13 +568,6 @@ function ChatList({
           )}
         </AnimatePresence>
       </div>
-
-      {/* ── AI notice ── */}
-      {!debouncedQuery && (
-        <div className="pt-3">
-          <AiNotice onOpen={onOpenAssistant} />
-        </div>
-      )}
 
       {/* ── Team completion bar ── */}
       {!debouncedQuery && hasRealTeam && (
@@ -626,7 +604,7 @@ function ChatList({
             {matchConvs.length > 0 && (
               <>
                 {teamConvs.length > 0 && (
-                  <p className="px-2 pb-1.5 pt-2 text-[10px] font-bold uppercase tracking-[0.20em] text-(color:--ui-t3)">Alianzas</p>
+                  <p className="px-2 pb-1.5 pt-2 text-[11px] font-bold uppercase tracking-[0.16em] text-(color:--ui-t2)">Alianzas</p>
                 )}
                 <AnimatePresence initial={false}>
                   {matchConvs.map(conv => (
@@ -645,7 +623,7 @@ function ChatList({
             {/* Team / Internal */}
             {teamConvs.length > 0 && (
               <div className={matchConvs.length > 0 ? 'mt-4' : ''}>
-                <p className="px-2 pb-1.5 pt-2 text-[10px] font-bold uppercase tracking-[0.20em] text-(color:--ui-t3)">Interno</p>
+                <p className="px-2 pb-1.5 pt-2 text-[11px] font-bold uppercase tracking-[0.16em] text-(color:--ui-t2)">Interno</p>
                 <AnimatePresence initial={false}>
                   {teamConvs.map(conv => (
                     <motion.div key={conv.id} layout
