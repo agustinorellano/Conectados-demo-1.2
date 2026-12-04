@@ -1,11 +1,12 @@
 import { useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import {
-  BookOpen, Bot, ChevronDown, ChevronRight, Check, Crown,
+  BookOpen, Bot, ChevronDown, ChevronLeft, ChevronRight, Check, Crown,
   ExternalLink, LifeBuoy, Lock, MessageSquare, Moon, Shield, Sparkles, Star, Sun, X, Zap,
 } from 'lucide-react';
 import { useTheme } from '../../context/ThemeContext';
 import { DialogScope } from '../shared/Dialog';
+import { FEATURES } from '../../config/features';
 
 // ─── Data ────────────────────────────────────────────────────────────────────
 
@@ -104,10 +105,13 @@ const DIVIDER = { borderBottom: '1px solid var(--ui-s2)' };
 
 // ─── Primitives ──────────────────────────────────────────────────────────────
 
-function Toggle({ checked, onChange }) {
+function Toggle({ checked, onChange, label }) {
   return (
     <button
       type="button"
+      role="switch"
+      aria-checked={checked}
+      aria-label={label}
       onClick={() => onChange(!checked)}
       className="relative flex h-[26px] w-[46px] shrink-0 items-center rounded-full transition-colors duration-200"
       style={{ background: checked ? '#1871D8' : 'var(--ui-s3)' }}
@@ -370,7 +374,7 @@ function ExplorationSection({ currentPlan }) {
               Si se desactiva, tu perfil quedará oculto y solo aparecerá para empresas que te dieron like
             </p>
           </div>
-          <Toggle checked={explorationActive} onChange={setExplorationActive} />
+          <Toggle checked={explorationActive} onChange={setExplorationActive} label="Exploración activa" />
         </div>
 
         {/* Distance */}
@@ -425,17 +429,17 @@ function ExplorationSection({ currentPlan }) {
       {/* More toggles */}
       <div className="overflow-hidden rounded-[24px]" style={CARD_STYLE}>
         <DarkRow label="Recomendaciones equilibradas">
-          <Toggle checked={balancedRecs} onChange={setBalancedRecs} />
+          <Toggle checked={balancedRecs} onChange={setBalancedRecs} label="Recomendaciones equilibradas" />
         </DarkRow>
         <DarkRow label="Actividad reciente">
-          <Toggle checked={recentActivity} onChange={setRecentActivity} />
+          <Toggle checked={recentActivity} onChange={setRecentActivity} label="Actividad reciente" />
         </DarkRow>
         <DarkRow
           label="Solo chats verificados"
           description="Reduce spam y mejora la calidad de conexiones"
           noBorder
         >
-          <Toggle checked={verifiedOnly} onChange={setVerifiedOnly} />
+          <Toggle checked={verifiedOnly} onChange={setVerifiedOnly} label="Solo chats verificados" />
         </DarkRow>
       </div>
 
@@ -477,21 +481,29 @@ function ExplorationSection({ currentPlan }) {
 
 // ─── Help Section ────────────────────────────────────────────────────────────
 
+// Mientras el Asesor IA esté oculto, no se ofrecen sus accesos en Ayuda.
+const VISIBLE_HELP_SECTIONS = HELP_SECTIONS
+  .filter((section) => FEATURES.assistant || !section.isAI)
+  .map((section) => (section.items
+    ? { ...section, items: section.items.filter((item) => FEATURES.assistant || !item.hasAICta) }
+    : section));
+
 function HelpSection({ onNavigateToChat }) {
   const [expanded, setExpanded] = useState(null);
   const toggle = (id) => setExpanded((prev) => (prev === id ? null : id));
 
   return (
     <div className="overflow-hidden rounded-[24px]" style={CARD_STYLE}>
-      {HELP_SECTIONS.map((section, si) => {
+      {VISIBLE_HELP_SECTIONS.map((section, si) => {
         const Icon = section.icon;
-        const isLast = si === HELP_SECTIONS.length - 1;
+        const isLast = si === VISIBLE_HELP_SECTIONS.length - 1;
         const isOpen = expanded === section.id;
 
         return (
           <div key={section.id} style={isLast ? {} : DIVIDER}>
             {/* Row header */}
             <button
+              aria-expanded={section.isAI ? undefined : isOpen}
               className="flex w-full items-center gap-3 px-5 py-4 text-left transition"
               style={{ background: isOpen ? 'rgba(255,255,255,0.03)' : 'transparent' }}
               onClick={() => section.isAI ? onNavigateToChat() : toggle(section.id)}
@@ -627,7 +639,7 @@ function LegalSection() {
 
 // ─── Main ─────────────────────────────────────────────────────────────────────
 
-function SettingsView({ currentPlan = 'starter', onCheckoutSuccess = () => {}, onNavigateToChat = () => {} }) {
+function SettingsView({ currentPlan = 'starter', onCheckoutSuccess = () => {}, onNavigateToChat = () => {}, onBack }) {
   const { t, theme, toggleTheme } = useTheme();
   const [expandedPlan, setExpandedPlan] = useState(null);
   const expandedPlanData = PLANS.find((p) => p.id === expandedPlan) ?? null;
@@ -638,9 +650,22 @@ function SettingsView({ currentPlan = 'starter', onCheckoutSuccess = () => {}, o
       style={{ background: t.bg, transition: 'background 0.3s ease' }}
     >
       {/* Page header */}
-      <div className="px-5 pb-4 pt-8">
-        <h1 className="font-['Space_Grotesk'] text-2xl font-bold" style={{ color: t.text1 }}>Configuración</h1>
-        <p className="mt-1 text-sm" style={{ color: t.text3 }}>Gestioná tu cuenta y preferencias</p>
+      <div className="flex items-start gap-3 px-5 pb-4 pt-8">
+        {onBack && (
+          <button
+            type="button"
+            onClick={onBack}
+            aria-label="Volver a Mi empresa"
+            className="-ml-2 flex h-11 w-11 shrink-0 items-center justify-center rounded-full transition active:scale-95"
+            style={{ color: t.text2 }}
+          >
+            <ChevronLeft size={22} />
+          </button>
+        )}
+        <div className="min-w-0">
+          <h1 className="font-['Space_Grotesk'] text-2xl font-bold" style={{ color: t.text1 }}>Configuración</h1>
+          <p className="mt-1 text-sm" style={{ color: t.text3 }}>Gestioná tu cuenta y preferencias</p>
+        </div>
       </div>
 
       {/* Content */}
@@ -659,6 +684,8 @@ function SettingsView({ currentPlan = 'starter', onCheckoutSuccess = () => {}, o
           <SectionLabel text="APARIENCIA" />
           <button
             type="button"
+            role="switch"
+            aria-checked={theme === 'dark'}
             onClick={toggleTheme}
             className="flex w-full items-center justify-between rounded-[16px] px-4 py-4 transition-all active:scale-[0.98]"
             style={{ background: t.surface, border: `1px solid ${t.surfaceBorder}` }}

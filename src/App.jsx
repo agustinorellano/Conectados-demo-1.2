@@ -133,6 +133,7 @@ function App() {
             currentPlan={userPlan}
             onCheckoutSuccess={(plan) => setUserPlan(plan)}
             onNavigateToChat={() => setActiveView(ASSISTANT_VIEW)}
+            onBack={() => setActiveView('profile')}
           />
         );
       case 'profile':

@@ -954,12 +954,13 @@ function CompanyProfile({ company, onAreaSelect, onSave, onOpenSettings }) {
 
             {/* Settings gear */}
             <button
-              className="flex h-8 w-8 items-center justify-center rounded-full bg-(--ui-s2) text-(color:--ui-t2) transition hover:bg-(--ui-s3) hover:text-(color:--ui-t1)"
+              aria-label="Configuración"
+              className="flex h-9 w-9 items-center justify-center rounded-full bg-(--ui-s2) text-(color:--ui-t2) transition hover:bg-(--ui-s3) hover:text-(color:--ui-t1) active:scale-95"
               onClick={onOpenSettings}
-              title="Ajustes"
+              title="Configuración"
               type="button"
             >
-              <Settings className="h-3.5 w-3.5" />
+              <Settings className="h-4 w-4" />
             </button>
 
             {/* Edit — icon-only circle, no text */}

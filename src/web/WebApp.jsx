@@ -142,6 +142,7 @@ function WebApp() {
             currentPlan={userPlan}
             onCheckoutSuccess={(plan) => setUserPlan(plan)}
             onNavigateToChat={() => navigate(ASSISTANT_VIEW)}
+            onBack={() => navigate('profile')}
           />
         );
       case 'profile':
