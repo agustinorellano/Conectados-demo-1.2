@@ -7,6 +7,7 @@ import {
 } from 'lucide-react';
 import CompanyDetailModal from './CompanyDetailModal';
 import MatchOverlay from './MatchOverlay';
+import { DialogScope, useDialog } from '../shared/Dialog';
 import SwipeHeader from './SwipeHeader';
 import CompanyCard from './CompanyCard';
 import ActionButtons from './ActionButtons';
@@ -73,7 +74,7 @@ function FiltersPanel({ filters, onApply, onClose }) {
   const [local, setLocal] = useState(filters);
   const upd = (key, val) => setLocal(prev => ({ ...prev, [key]: val }));
   return (
-    <>
+    <DialogScope label="Configurar búsqueda" onClose={onClose}>
       <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
         className="fixed inset-0 z-[60]"
         style={{ background: 'rgba(0,0,0,0.55)', backdropFilter: 'blur(4px)' }}
@@ -90,7 +91,7 @@ function FiltersPanel({ filters, onApply, onClose }) {
         </div>
         <div className="flex shrink-0 items-center justify-between border-b border-slate-100 px-5 pb-4 pt-2">
           <h2 className="font-['Space_Grotesk'] text-[18px] font-bold text-[#141E30]">Configurar búsqueda</h2>
-          <button type="button" onClick={onClose}
+          <button type="button" onClick={onClose} aria-label="Cerrar"
             className="flex h-8 w-8 items-center justify-center rounded-full bg-slate-100 text-slate-500 transition hover:bg-slate-200">
             <X className="h-4 w-4" />
           </button>
@@ -161,7 +162,7 @@ function FiltersPanel({ filters, onApply, onClose }) {
           </button>
         </div>
       </motion.div>
-    </>
+    </DialogScope>
   );
 }
 
@@ -223,7 +224,7 @@ function FiltersDrawer({ filters, onApply, onClose, p }) {
   ];
 
   return (
-    <>
+    <DialogScope label="Filtros de búsqueda" onClose={onClose}>
       <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
         className="fixed inset-0 z-[60]"
         style={{ background: 'rgba(8,12,24,0.40)', backdropFilter: 'blur(3px)', WebkitBackdropFilter: 'blur(3px)' }}
@@ -232,7 +233,6 @@ function FiltersDrawer({ filters, onApply, onClose, p }) {
       <motion.aside
         initial={{ x: '108%' }} animate={{ x: 0 }} exit={{ x: '108%' }}
         transition={{ type: 'spring', damping: 32, stiffness: 320, mass: 0.9 }}
-        role="dialog" aria-label="Filtros de búsqueda"
         className="fixed bottom-4 right-4 top-4 z-[70] flex w-[min(480px,calc(100vw-32px))] flex-col overflow-hidden rounded-[28px]"
         style={{ background: c.panel, border: `1px solid ${c.border}`, boxShadow: c.shadow, fontFamily: APPLE_FONT }}
         onClick={e => e.stopPropagation()}
@@ -328,7 +328,7 @@ function FiltersDrawer({ filters, onApply, onClose, p }) {
           </button>
         </div>
       </motion.aside>
-    </>
+    </DialogScope>
   );
 }
 
@@ -454,10 +454,11 @@ const APPLE_FONT = "-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro
 
 /* Visor de fotos a pantalla completa (Esc cierra, ← → navegan) */
 function Lightbox({ photos, index, name, onClose, onChange }) {
+  const rootRef = useRef(null);
+  useDialog(rootRef, onClose);
   useEffect(() => {
     document.body.dataset.lightbox = '1';
     const onKey = (e) => {
-      if (e.key === 'Escape') onClose();
       if (e.key === 'ArrowRight') onChange((index + 1) % photos.length);
       if (e.key === 'ArrowLeft') onChange((index - 1 + photos.length) % photos.length);
     };
@@ -470,7 +471,7 @@ function Lightbox({ photos, index, name, onClose, onChange }) {
 
   const nav = 'absolute top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full text-white transition hover:bg-white/25';
   return createPortal(
-    <div className="fixed inset-0 z-[80] flex items-center justify-center bg-black/85 backdrop-blur-md" onClick={onClose} role="dialog" aria-label={`Fotos de ${name}`}>
+    <div ref={rootRef} className="fixed inset-0 z-[80] flex items-center justify-center bg-black/85 backdrop-blur-md" onClick={onClose} role="dialog" aria-modal="true" aria-label={`Fotos de ${name}`}>
       <img src={photos[index]} alt={`${name} ${index + 1}`} onClick={(e) => e.stopPropagation()}
         className="max-h-[86vh] max-w-[88vw] rounded-[20px] object-contain shadow-2xl" />
       <button type="button" aria-label="Cerrar" onClick={onClose}
@@ -607,16 +608,17 @@ function ReviewCard({ review, p, compact = false, dense = false }) {
 
 /* Diálogo con todas las reseñas */
 function ReviewsDialog({ company, reviews, p, onClose }) {
+  const rootRef = useRef(null);
+  useDialog(rootRef, onClose);
   useEffect(() => {
     document.body.dataset.lightbox = '1';
-    const onKey = (e) => { if (e.key === 'Escape') onClose(); };
-    window.addEventListener('keydown', onKey);
-    return () => { delete document.body.dataset.lightbox; window.removeEventListener('keydown', onKey); };
-  }, [onClose]);
+    return () => { delete document.body.dataset.lightbox; };
+  }, []);
 
   return createPortal(
-    <div className="fixed inset-0 z-[80] flex items-center justify-center bg-black/55 px-4 backdrop-blur-sm" onClick={onClose}>
-      <div role="dialog" aria-label={`Reseñas de alianzas de ${company.name}`} onClick={e => e.stopPropagation()}
+    <div ref={rootRef} role="dialog" aria-modal="true" aria-label={`Reseñas de alianzas de ${company.name}`}
+      className="fixed inset-0 z-[80] flex items-center justify-center bg-black/55 px-4 backdrop-blur-sm" onClick={onClose}>
+      <div onClick={e => e.stopPropagation()}
         className="flex max-h-[82vh] w-full max-w-[680px] flex-col overflow-hidden rounded-[28px]"
         style={{
           background: p.isDark ? 'linear-gradient(180deg, #151C30 0%, #0C1122 100%)' : '#FFFFFF',

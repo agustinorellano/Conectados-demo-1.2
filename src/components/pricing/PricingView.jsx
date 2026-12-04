@@ -1,6 +1,7 @@
 ﻿import { Check, Crown, Sparkles, Zap } from 'lucide-react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { useState } from 'react';
+import { DialogScope } from '../shared/Dialog';
 
 const plans = [
   {
@@ -185,6 +186,7 @@ function PricingView({ currentPlan, onCheckoutSuccess, horizontal = false }) {
 
       <AnimatePresence>
         {selectedPlan ? (
+          <DialogScope label={`Confirmar suscripción ${selectedPlan.name}`} onClose={() => setCheckoutPlan(null)}>
           <motion.div
             animate={{ opacity: 1 }}
             className="fixed inset-0 z-[60] flex items-center justify-center bg-slate-950/45 px-4 backdrop-blur-sm"
@@ -240,6 +242,7 @@ function PricingView({ currentPlan, onCheckoutSuccess, horizontal = false }) {
               </div>
             </motion.div>
           </motion.div>
+          </DialogScope>
         ) : null}
       </AnimatePresence>
     </div>

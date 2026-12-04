@@ -3,6 +3,7 @@ import { MapPin, Share2, Star, X } from 'lucide-react';
 import { useRef } from 'react';
 import { ConnectIcon } from '../icons/ConnectIcons';
 import { InstagramFeedModal } from '../shared/InstagramFeedPreview';
+import { DialogScope } from '../shared/Dialog';
 
 /* ── Brand gradients per sector ─────────────────────────── */
 const industryBg = {
@@ -78,7 +79,7 @@ function CompanyDetailModal({ company, onClose, onLike }) {
   };
 
   return (
-    <>
+    <DialogScope label={`Perfil de ${company.name}`} onClose={onClose}>
       {/* ── Backdrop ── */}
       <motion.div
         className="fixed inset-0 z-[60]"
@@ -333,7 +334,7 @@ function CompanyDetailModal({ company, onClose, onLike }) {
           </div>
         </div>
       </motion.div>
-    </>
+    </DialogScope>
   );
 }
 

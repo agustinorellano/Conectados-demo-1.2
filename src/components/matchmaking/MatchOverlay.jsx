@@ -1,5 +1,5 @@
-import { useEffect } from 'react';
 import { Send, X } from 'lucide-react';
+import { DialogScope } from '../shared/Dialog';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { ConnectIcon } from '../icons/ConnectIcons';
 
@@ -103,18 +103,12 @@ function MatchOverlay({ company, myCompany, onClose, onGoToChats }) {
   const myName = myCompany?.name ?? 'Tu empresa';
   const mySector = myCompany?.sector ?? 'Tecnologia';
 
-  useEffect(() => {
-    if (!company) return undefined;
-    const onKey = (e) => { if (e.key === 'Escape') onClose?.(); };
-    window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
-  }, [company, onClose]);
-
   const reasons = company ? buildReasons(myCompany, company) : { rows: [], reciprocal: false };
 
   return (
     <AnimatePresence>
       {company ? (
+        <DialogScope label={`Conexión con ${company.name}`} onClose={onClose}>
         <motion.div
           animate={{ opacity: 1 }}
           className="fixed inset-0 z-[60] flex items-center justify-center px-4"
@@ -122,9 +116,6 @@ function MatchOverlay({ company, myCompany, onClose, onGoToChats }) {
           initial={{ opacity: 0 }}
           style={{ background: 'rgba(4,8,20,0.76)', backdropFilter: 'blur(18px)', WebkitBackdropFilter: 'blur(18px)' }}
           onClick={onClose}
-          role="dialog"
-          aria-modal="true"
-          aria-label={`Conexión con ${company.name}`}
         >
           <motion.div
             animate={{ opacity: 1, y: 0, scale: 1 }}
@@ -272,6 +263,7 @@ function MatchOverlay({ company, myCompany, onClose, onGoToChats }) {
             </div>
           </motion.div>
         </motion.div>
+        </DialogScope>
       ) : null}
     </AnimatePresence>
   );

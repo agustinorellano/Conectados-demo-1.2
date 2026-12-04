@@ -1,6 +1,7 @@
 ﻿import { BookText, Bot, LifeBuoy, MessageSquare, Sparkles } from 'lucide-react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { useMemo, useState } from 'react';
+import { FEATURES } from '../../config/features';
 
 const helpTabs = {
   how: {
@@ -271,17 +272,20 @@ function HelpCenterView({ onNavigateToChat }) {
         ))}
       </section>
 
-      <button
-        className="fixed bottom-28 right-5 z-40 inline-flex items-center gap-2 rounded-full bg-[#141E30] px-4 py-3 text-sm font-semibold text-white shadow-[0_16px_32px_rgba(20,30,48,0.22)] transition hover:-translate-y-0.5"
-        onClick={() => setModalOpen(true)}
-        type="button"
-      >
-        <Bot className="h-4 w-4" />
-        Asesor IA
-      </button>
+      {/* Asesor IA: oculto mientras FEATURES.assistant esté apagado */}
+      {FEATURES.assistant && (
+        <button
+          className="fixed bottom-28 right-5 z-40 inline-flex items-center gap-2 rounded-full bg-[#141E30] px-4 py-3 text-sm font-semibold text-white shadow-[0_16px_32px_rgba(20,30,48,0.22)] transition hover:-translate-y-0.5"
+          onClick={() => setModalOpen(true)}
+          type="button"
+        >
+          <Bot className="h-4 w-4" />
+          Asesor IA
+        </button>
+      )}
 
       <AnimatePresence>
-        {modalOpen ? (
+        {FEATURES.assistant && modalOpen ? (
           <motion.div
             animate={{ opacity: 1 }}
             className="fixed inset-0 z-[60] flex items-center justify-center bg-slate-950/40 px-4 backdrop-blur-sm"

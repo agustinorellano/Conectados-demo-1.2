@@ -1,4 +1,5 @@
 import { useState, useMemo, useCallback, useEffect } from 'react';
+import { DialogScope } from '../shared/Dialog';
 import { useTheme } from '../../context/ThemeContext';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
@@ -924,7 +925,7 @@ function AllianceDetailSheet({ alliance, onClose, onOpenOpp }) {
   const totalRevenue = alliance.opps.reduce((s, o) => s + o.results.revenue, 0);
 
   return (
-    <>
+    <DialogScope label={`Alianza con ${alliance.name ?? 'la empresa'}`} onClose={onClose}>
       <motion.div
         className="fixed inset-0 z-40 bg-black/30 backdrop-blur-[2px]"
         initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
@@ -1023,7 +1024,7 @@ function AllianceDetailSheet({ alliance, onClose, onOpenOpp }) {
           </button>
         </div>
       </motion.div>
-    </>
+    </DialogScope>
   );
 }
 
@@ -1395,6 +1396,7 @@ function NewCardForm({ status, onCancel, onCreate }) {
 // ---------------------------------------------------------------------------
 function NewCardModal({ onClose, onCreate, defaultStatus }) {
   return (
+    <DialogScope label="Nueva tarjeta" onClose={onClose}>
     <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/40 backdrop-blur-sm md:items-center md:p-4" onClick={onClose}>
       <motion.div
         initial={{ opacity: 0, y: '100%' }} animate={{ opacity: 1, y: 0 }}
@@ -1414,6 +1416,7 @@ function NewCardModal({ onClose, onCreate, defaultStatus }) {
         />
       </motion.div>
     </div>
+    </DialogScope>
   );
 }
 
@@ -1748,6 +1751,7 @@ function CardDetailModal({ opp, onClose }) {
   const tabs = ['resumen', 'subtareas', 'actividad', 'resultados'];
 
   return (
+    <DialogScope label={`Detalle de ${opp.title ?? 'la tarjeta'}`} onClose={onClose}>
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-sm p-4" onClick={onClose}>
       <motion.div
         initial={{ opacity: 0, scale: 0.96, y: 12 }} animate={{ opacity: 1, scale: 1, y: 0 }}
@@ -1964,6 +1968,7 @@ function CardDetailModal({ opp, onClose }) {
         </div>
       </motion.div>
     </div>
+    </DialogScope>
   );
 }
 

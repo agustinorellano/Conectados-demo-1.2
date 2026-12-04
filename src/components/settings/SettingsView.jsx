@@ -5,6 +5,7 @@ import {
   ExternalLink, LifeBuoy, Lock, MessageSquare, Moon, Shield, Sparkles, Star, Sun, X, Zap,
 } from 'lucide-react';
 import { useTheme } from '../../context/ThemeContext';
+import { DialogScope } from '../shared/Dialog';
 
 // ─── Data ────────────────────────────────────────────────────────────────────
 
@@ -218,7 +219,7 @@ function PlanDetailSheet({ plan, isCurrent, onClose, onCheckout }) {
   if (!plan) return null;
   const Icon = PLAN_ICONS[plan.id];
   return (
-    <>
+    <DialogScope label={`Detalle del plan ${plan.name}`} onClose={onClose}>
       <motion.div
         key="overlay" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
         className="fixed inset-0 z-[60] bg-black/60 backdrop-blur-sm"
@@ -285,7 +286,7 @@ function PlanDetailSheet({ plan, isCurrent, onClose, onCheckout }) {
           </button>
         </div>
       </motion.div>
-    </>
+    </DialogScope>
   );
 }
 

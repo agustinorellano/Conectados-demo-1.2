@@ -5,6 +5,7 @@ import {
 import { useTheme } from '../../context/ThemeContext';
 import { AnimatePresence, motion } from 'framer-motion';
 import { useEffect, useRef, useState } from 'react';
+import { useDialog } from '../shared/Dialog';
 import MessageBubble from './MessageBubble';
 import ProposalInput from './ProposalInput';
 import { InviteModal } from './ChatList';
@@ -65,6 +66,8 @@ function avatarGrad(str = '') {
 
 /* ── Meeting Modal ───────────────────────────────────────────────── */
 function MeetingModal({ conversation, onClose, onConfirm }) {
+  const dialogRef = useRef(null);
+  useDialog(dialogRef, onClose);
   const initials = getInitials(conversation.logo, conversation.company);
   const [date,    setDate]    = useState(todayIso());
   const [time,    setTime]    = useState('10:00');
@@ -79,6 +82,7 @@ function MeetingModal({ conversation, onClose, onConfirm }) {
   return (
     <AnimatePresence>
       <motion.div animate={{ opacity: 1 }} initial={{ opacity: 0 }} exit={{ opacity: 0 }}
+        ref={dialogRef} role="dialog" aria-modal="true" aria-label="Agendar reunión"
         className="fixed inset-0 z-50 flex items-end justify-center bg-black/60 backdrop-blur-sm"
         onClick={onClose}>
         <motion.div animate={{ y: 0 }} initial={{ y: 40 }} exit={{ y: 40 }}
@@ -147,6 +151,8 @@ function MeetingModal({ conversation, onClose, onConfirm }) {
 
 /* ── Task Modal ──────────────────────────────────────────────────── */
 function TaskModal({ conversation, onClose, onConfirm }) {
+  const dialogRef = useRef(null);
+  useDialog(dialogRef, onClose);
   const company = conversation?.company || '';
   const [title,    setTitle]    = useState(`Seguimiento propuesta con ${company}`);
   const [desc,     setDesc]     = useState('');
@@ -168,6 +174,7 @@ function TaskModal({ conversation, onClose, onConfirm }) {
 
   return (
     <motion.div animate={{ opacity: 1 }} initial={{ opacity: 0 }} exit={{ opacity: 0 }}
+      ref={dialogRef} role="dialog" aria-modal="true" aria-label="Crear task"
       className="fixed inset-0 z-50 flex items-end justify-center bg-black/60 backdrop-blur-sm"
       onClick={onClose}>
       <motion.div animate={{ y: 0 }} initial={{ y: 40 }} exit={{ y: 40 }}
@@ -716,7 +723,7 @@ function ChatWindow({
               style={{ background: 'var(--ui-panel)', border: '1px solid var(--ui-s2)' }}>
               <div className="relative flex shrink-0 items-center justify-center pb-2 pt-3">
                 <div className="h-1 w-10 rounded-full bg-(--ui-s3)" />
-                <button type="button" onClick={() => setContextOpen(false)}
+                <button type="button" onClick={() => setContextOpen(false)} aria-label="Cerrar"
                   className="absolute right-4 flex h-7 w-7 items-center justify-center rounded-full bg-(--ui-s2) text-(color:--ui-t3)">
                   <X className="h-3.5 w-3.5" />
                 </button>

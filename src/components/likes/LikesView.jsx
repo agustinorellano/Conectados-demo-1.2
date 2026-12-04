@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Check, Eye, Heart, LayoutGrid, List, MapPin, Sparkles, Star, Users, X } from 'lucide-react';
 import { useTheme } from '../../context/ThemeContext';
+import { DialogScope } from '../shared/Dialog';
 
 const FILTERS = [
   { id: 'all', label: 'Todas' },
@@ -358,6 +359,7 @@ function LikesView({ likes, onAccept, onDismiss }) {
           En modo filas + escritorio ya hay panel lateral, así que solo se usa en pantallas chicas. ── */}
       <AnimatePresence>
         {sheetOpen && selected && (
+          <DialogScope label={`Vista previa de ${selected.company?.name ?? 'la empresa'}`} onClose={() => setSheetOpen(false)}>
           <motion.div
             className={`fixed inset-0 z-50 flex items-end justify-center bg-black/50 lg:items-center ${mode === 'rows' ? 'lg:hidden' : ''}`}
             initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
@@ -372,6 +374,7 @@ function LikesView({ likes, onAccept, onDismiss }) {
               <LikePreview item={selected} onAccept={handleAccept} onDismiss={handleDismiss} onClose={() => setSheetOpen(false)} />
             </motion.div>
           </motion.div>
+          </DialogScope>
         )}
       </AnimatePresence>
     </div>

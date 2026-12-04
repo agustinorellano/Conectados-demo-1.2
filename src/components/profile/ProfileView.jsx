@@ -12,6 +12,7 @@ import linkedinLogo from '../../assets/linkedin-logo.svg';
 import { INDUSTRY_OPTIONS } from '../../utils/companyProfile';
 import { InstagramFeedProfile } from '../shared/InstagramFeedPreview';
 import { InviteModal } from '../chat/ChatList';
+import { useDialog } from '../shared/Dialog';
 
 /* ── Social platforms — website last, uses Globe icon ── */
 const socialPlatforms = [
@@ -136,12 +137,18 @@ function StickySaveButton({ onClick }) {
    IMAGE GUIDE MODAL (bottom sheet)
 ───────────────────────────────────────────────────────── */
 function ImageGuideModal({ type, onClose, onUpload }) {
+  const dialogRef = useRef(null);
+  useDialog(dialogRef, onClose);
   const spec = IMAGE_SPECS[type];
   if (!spec) return null;
 
   return (
     <AnimatePresence>
       <motion.div
+        ref={dialogRef}
+        role="dialog"
+        aria-modal="true"
+        aria-label="Guía de imágenes"
         animate={{ opacity: 1 }}
         className="fixed inset-0 z-50 flex items-end justify-center bg-black/60 px-4 pb-4 backdrop-blur-sm"
         exit={{ opacity: 0 }}

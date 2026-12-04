@@ -6,6 +6,7 @@ import {
   Phone, Plus, Search, SlidersHorizontal, TrendingUp, Users, Video, X, Zap,
 } from 'lucide-react';
 import ChatItem from './ChatItem';
+import { DialogScope } from '../shared/Dialog';
 
 /* ── Avatar gradient ─────────────────────────────────────────────── */
 const GRAD = [
@@ -172,7 +173,7 @@ function FabMenu({ onAction }) {
 ─────────────────────────────────────────────────────────────────── */
 function TeamManageModal({ members, onClose, onInvite }) {
   return (
-    <>
+    <DialogScope label="Equipo comercial" onClose={onClose}>
       <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
         className="fixed inset-0 z-[60] bg-black/60" onClick={onClose} />
       <motion.div initial={{ y: '100%' }} animate={{ y: 0 }} exit={{ y: '100%' }}
@@ -192,7 +193,7 @@ function TeamManageModal({ members, onClose, onInvite }) {
               style={{ background: 'rgba(24,113,216,0.20)', border: '1px solid rgba(24,113,216,0.30)' }}>
               <Plus className="h-3 w-3" /> Invitar
             </button>
-            <button type="button" onClick={onClose}
+            <button type="button" onClick={onClose} aria-label="Cerrar"
               className="flex h-8 w-8 items-center justify-center rounded-full bg-(--ui-s2)">
               <X className="h-4 w-4 text-(color:--ui-t2)" />
             </button>
@@ -224,7 +225,7 @@ function TeamManageModal({ members, onClose, onInvite }) {
           </div>
         </div>
       </motion.div>
-    </>
+    </DialogScope>
   );
 }
 
@@ -240,7 +241,7 @@ function CreateTeamModal({ onClose, onCreate }) {
   const fld = { background: 'var(--ui-s2)', border: '1px solid var(--ui-s2)', color: 'var(--ui-t1)' };
 
   return (
-    <>
+    <DialogScope label="Crear equipo" onClose={onClose}>
       <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
         className="fixed inset-0 z-[60] bg-black/60" onClick={onClose} />
       <motion.div initial={{ y: '100%' }} animate={{ y: 0 }} exit={{ y: '100%' }}
@@ -283,7 +284,7 @@ function CreateTeamModal({ onClose, onCreate }) {
           </button>
         </form>
       </motion.div>
-    </>
+    </DialogScope>
   );
 }
 
@@ -315,7 +316,7 @@ function InviteModal({ onClose, onInvited }) {
   };
 
   return (
-    <>
+    <DialogScope label="Invitar integrante" onClose={onClose}>
       <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
         className="fixed inset-0 z-[60] bg-black/60" onClick={onClose} />
       <motion.div initial={{ y: '100%' }} animate={{ y: 0 }} exit={{ y: '100%' }}
@@ -403,7 +404,7 @@ function InviteModal({ onClose, onInvited }) {
           </AnimatePresence>
         </div>
       </motion.div>
-    </>
+    </DialogScope>
   );
 }
 
