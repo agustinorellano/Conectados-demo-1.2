@@ -10,6 +10,10 @@ import ProfileView from './components/profile/ProfileView';
 import ChatView from './components/chat/ChatView';
 import WorkplaceView from './components/workplace/WorkplaceView';
 import AssistantView from './components/assistant/AssistantView';
+import { FEATURES } from './config/features';
+
+// Con el Asistente oculto, sus accesos internos llevan a Chats en vez de a una vista inalcanzable.
+const ASSISTANT_VIEW = FEATURES.assistant ? 'assistant' : 'chats';
 import HelpCenterView from './components/manual/HelpCenterView';
 import PricingView from './components/pricing/PricingView';
 import SettingsView from './components/settings/SettingsView';
@@ -128,7 +132,7 @@ function App() {
           <SettingsView
             currentPlan={userPlan}
             onCheckoutSuccess={(plan) => setUserPlan(plan)}
-            onNavigateToChat={() => setActiveView('assistant')}
+            onNavigateToChat={() => setActiveView(ASSISTANT_VIEW)}
           />
         );
       case 'profile':
@@ -157,7 +161,7 @@ function App() {
             matches={matches}
             onScheduleMeeting={handleScheduleMeeting}
             onOpenAllianceRoom={() => setShowAllianceRoom(true)}
-            onOpenAssistant={() => setActiveView('assistant')}
+            onOpenAssistant={() => setActiveView(ASSISTANT_VIEW)}
             recommendedCompanies={personalizedCompanies}
             userPlan={userPlan}
           />
@@ -226,7 +230,7 @@ function App() {
             onNavigateToChats={() => setActiveView('chats')}
             onOpenAlliances={() => setActiveView('alliances')}
             onOpenAllianceRoom={() => setShowAllianceRoom(true)}
-            onOpenAssistant={() => setActiveView('assistant')}
+            onOpenAssistant={() => setActiveView(ASSISTANT_VIEW)}
             onToggleMeeting={handleToggleMeeting}
             userPlan={userPlan}
           />

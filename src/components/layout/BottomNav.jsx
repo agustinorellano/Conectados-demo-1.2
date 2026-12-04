@@ -6,15 +6,17 @@ import {
   Handshake,
   MessageSquare,
 } from 'lucide-react';
+import { FEATURES } from '../../config/features';
 
 // Dashboard y Proyectos están ocultos por la simplificación de producto (las vistas siguen en App.jsx).
+// El Asistente se muestra solo si FEATURES.assistant está activo.
 const navItems = [
   { id: 'profile',   label: 'Mi Empresa', icon: Building2 },
   { id: 'likes',     label: 'Alianzas',   icon: Handshake },
   { id: 'alliances', label: 'Explorar',   icon: BriefcaseBusiness },
   { id: 'chats',     label: 'Chats',      icon: MessageSquare },
   { id: 'assistant', label: 'Asistente',  icon: Bot },
-];
+].filter((item) => item.id !== 'assistant' || FEATURES.assistant);
 
 const spring = { type: 'spring', stiffness: 460, damping: 36, mass: 0.7 };
 

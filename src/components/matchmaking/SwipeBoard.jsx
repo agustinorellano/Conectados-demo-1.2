@@ -1342,7 +1342,7 @@ function SwipeBoard({ companies, dailyMatchCount, onMatch, onOpenPricing, userPl
         {activeTab === 'guardados' && (
           <div className="flex h-full flex-col" style={{ paddingBottom: MOBILE_NAV_CLEARANCE }}>
             <div className="shrink-0 flex items-center justify-between px-4 pb-2 pt-3">
-              <motion.button type="button" onClick={() => setShowFilters(true)} whileHover={{ scale: 1.08 }} whileTap={{ scale: 0.90 }}
+              <motion.button type="button" onClick={() => setShowFilters(true)} aria-label="Filtros" whileHover={{ scale: 1.08 }} whileTap={{ scale: 0.90 }}
                 className="flex h-10 w-10 items-center justify-center rounded-full"
                 style={{ background: 'rgba(255,255,255,0.08)', border: '1.5px solid rgba(255,255,255,0.14)' }}>
                 <SlidersHorizontal className="h-[18px] w-[18px] text-white/70" />
@@ -1358,7 +1358,7 @@ function SwipeBoard({ companies, dailyMatchCount, onMatch, onOpenPricing, userPl
                   </button>
                 ))}
               </div>
-              <motion.button type="button" whileHover={{ scale: 1.08 }} whileTap={{ scale: 0.90 }}
+              <motion.button type="button" aria-label="Novedades (próximamente)" aria-disabled="true" whileHover={{ scale: 1.08 }} whileTap={{ scale: 0.90 }}
                 className="flex h-10 w-10 items-center justify-center rounded-full"
                 style={{ background: 'rgba(255,255,255,0.08)', border: '1.5px solid rgba(255,255,255,0.14)' }}>
                 <Zap className="h-[18px] w-[18px] text-[#4A9FFF]" />

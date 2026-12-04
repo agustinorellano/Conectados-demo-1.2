@@ -174,6 +174,7 @@ function CompanyCard({ company, onViewProfile, bottomInset = 92 }) {
 
           {onViewProfile && (
             <motion.button type="button"
+              aria-label={`Ver perfil de ${company.name}`}
               onClick={(e) => { e.stopPropagation(); onViewProfile(); }}
               whileHover={{ scale: 1.08 }} whileTap={{ scale: 0.90 }}
               className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-white"

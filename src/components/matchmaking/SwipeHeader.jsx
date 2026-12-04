@@ -20,6 +20,7 @@ function SwipeHeader({ activeTab, onTabChange, savedCount, onOpenFilters }) {
         <motion.button
           type="button"
           onClick={onOpenFilters}
+          aria-label="Filtros"
           whileHover={{ scale: 1.08 }}
           whileTap={{ scale: 0.90 }}
           className="flex h-10 w-10 items-center justify-center rounded-full"
@@ -53,6 +54,8 @@ function SwipeHeader({ activeTab, onTabChange, savedCount, onOpenFilters }) {
 
         <motion.button
           type="button"
+          aria-label="Novedades (próximamente)"
+          aria-disabled="true"
           whileHover={{ scale: 1.08 }}
           whileTap={{ scale: 0.90 }}
           className="flex h-10 w-10 items-center justify-center rounded-full"

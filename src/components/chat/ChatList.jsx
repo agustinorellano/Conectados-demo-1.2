@@ -125,6 +125,7 @@ function FabMenu({ onAction }) {
   return (
     <div className="relative">
       <motion.button type="button" onClick={() => setOpen(p => !p)}
+        aria-label="Nuevo chat o equipo" aria-haspopup="menu" aria-expanded={open}
         whileTap={{ scale: 0.88 }}
         animate={{ rotate: open ? 45 : 0 }}
         transition={{ duration: 0.18 }}

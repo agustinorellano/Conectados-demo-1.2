@@ -5,6 +5,7 @@ import {
   MessageSquare, Moon, Search, Settings, Sun, X, Zap,
 } from 'lucide-react';
 import { THEMES, useTheme } from '../context/ThemeContext';
+import { FEATURES } from '../config/features';
 
 const MOCK_USER = { name: 'Agustín Orellano', role: 'Admin' };
 
@@ -21,7 +22,7 @@ const NAV = [
   { id: 'chats',     label: 'Chats',      icon: MessageSquare },
   { id: 'profile',   label: 'Mi Empresa', icon: Building2 },
   { id: 'assistant', label: 'Asistente',  icon: Bot },
-];
+].filter((item) => item.id !== 'assistant' || FEATURES.assistant);
 
 const SEARCH_POOL = [
   { id: 'bloom',   name: 'Bloom Florería',  sector: 'Florería',    score: 94, view: 'alliances' },

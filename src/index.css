@@ -1051,3 +1051,29 @@ label { display: grid; gap: 8px; color: #1E3A5F; }
   --ui-cover: linear-gradient(135deg, #455BE8 0%, #6B7BF0 60%, #8E9BF5 100%);
   --ui-accent-text: #455BE8;
 }
+
+/* ── Accesibilidad ─────────────────────────────────────────────────── */
+
+/* Anillo de foco visible solo para teclado, en controles (no en campos de texto). */
+button:focus-visible,
+a:focus-visible,
+summary:focus-visible,
+[role='button']:focus-visible,
+[role='switch']:focus-visible,
+[role='menuitem']:focus-visible,
+[role='menuitemradio']:focus-visible {
+  outline: 2px solid #8FA2FF;
+  outline-offset: 2px;
+}
+
+/* Respeta "reducir movimiento" del sistema: sin animaciones largas ni bucles. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
