@@ -964,6 +964,8 @@ function ExploreProfileCard({ company, p, actions, saved }) {
    FEED — una empresa por pantalla, el scroll "encaja" en cada una
 ══════════════════════════════════════════════════════════════ */
 const EXIT_MS = 280;
+// Tope diario de conexiones del plan Starter (se muestra como contador en el botón Conectar).
+const DAILY_LIKE_LIMIT = 10;
 // Espacio que deja libre el nav flotante de la app móvil (alto de la isla + margen + aire)
 const MOBILE_NAV_CLEARANCE = 'calc(env(safe-area-inset-bottom, 0px) + 96px)';
 
@@ -1041,7 +1043,7 @@ function SwipeBoard({ companies, dailyMatchCount, onMatch, onOpenPricing, userPl
   const decidedIds = useMemo(() => new Set(decided.map(d => d.id)), [decided]);
   const deck = useMemo(() => baseDeck.filter(c => !decidedIds.has(c.id)), [baseDeck, decidedIds]);
   const activeCompany = deck[Math.min(activeIndex, deck.length - 1)] ?? null;
-  const matchLimitReached = userPlan === 'starter' && dailyMatchCount >= 10;
+  const matchLimitReached = userPlan === 'starter' && dailyMatchCount >= DAILY_LIKE_LIMIT;
 
   const savedCompanies = useMemo(() => baseDeck.filter(c => savedIds.has(c.id)), [baseDeck, savedIds]);
 
@@ -1375,7 +1377,7 @@ function SwipeBoard({ companies, dailyMatchCount, onMatch, onOpenPricing, userPl
                     <CompanyCard
                       company={company}
                       onViewProfile={() => setViewingCompany({ ...company })}
-                      bottomInset={`calc(env(safe-area-inset-bottom, 0px) + 176px)`}
+                      bottomInset={`calc(env(safe-area-inset-bottom, 0px) + 212px)`}
                     />
                   </div>
                 ),
@@ -1395,7 +1397,9 @@ function SwipeBoard({ companies, dailyMatchCount, onMatch, onOpenPricing, userPl
                 onSkip={handlePass}
                 onSave={handleSave}
                 onLike={handleLike}
-                onViewProfile={handleViewProfile}
+                canUndo={decided.length > 0 && !leaving}
+                saved={savedIds.has(activeCompany.id)}
+                likeQuota={userPlan === 'starter' ? { used: dailyMatchCount, limit: DAILY_LIKE_LIMIT } : null}
                 bottomOffset={MOBILE_NAV_CLEARANCE}
               />
             )}

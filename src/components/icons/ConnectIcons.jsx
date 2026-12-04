@@ -24,12 +24,12 @@ function Icon({ size = 24, strokeWidth = 2, className, style, children, ...rest 
   );
 }
 
-/** Pasar: doble chevron hacia la izquierda ("siguiente propuesta"). */
+/** Pasar: flecha curva que "se va" hacia adelante (distinta de Deshacer, que vuelve). */
 export function PassIcon(props) {
   return (
     <Icon {...props}>
-      <path d="M11 6l-6 6 6 6" />
-      <path d="M19 6l-6 6 6 6" />
+      <path d="M4 19c0-6.5 3.5-11 10-11h6" />
+      <path d="M16 4l4 4-4 4" />
     </Icon>
   );
 }
@@ -49,7 +49,7 @@ export function SaveIcon({ fill, ...props }) {
   return (
     <Icon {...props}>
       <path d="M7 4h10a1 1 0 0 1 1 1v15l-6-4-6 4V5a1 1 0 0 1 1-1z" fill={fill} />
-      <path d="M12 8v4M10 10h4" />
+      <path d="M12 8v4M10 10h4" stroke={fill && fill !== 'none' ? '#1F1300' : 'currentColor'} />
     </Icon>
   );
 }
