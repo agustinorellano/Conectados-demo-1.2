@@ -2,8 +2,6 @@ import { useEffect, useMemo, useState } from 'react';
 import { useTheme } from './context/ThemeContext';
 import { AnimatePresence, motion } from 'framer-motion';
 import BottomNav from './components/layout/BottomNav';
-import SplashScreen from './components/splash/SplashScreen';
-import AuthScreen from './components/auth/AuthScreen';
 import OnboardingScreen from './components/onboarding/OnboardingScreen';
 import ActivationScreen from './components/activation/ActivationScreen';
 import DashboardView from './components/dashboard/DashboardView';
@@ -36,7 +34,10 @@ import {
 
 function App() {
   const { t } = useTheme();
-  const [stage, setStage] = useState('splash');
+  // Sin pantalla de carga ni login hasta que exista un login/registro real:
+  // se entra directo a la app. Para reactivarlos, volver a 'splash' → 'auth'
+  // (SplashScreen y AuthScreen siguen en src/components).
+  const [stage, setStage] = useState('app');
   const [activeView, setActiveView] = useState('alliances');
   const [showAllianceRoom, setShowAllianceRoom] = useState(false);
   const [matches, setMatches] = useState([demoInitialMatch]);
@@ -245,18 +246,6 @@ function App() {
     userPlan,
     workplaceArea
   ]);
-
-  if (stage === 'splash') {
-    return <SplashScreen onComplete={() => setStage('auth')} />;
-  }
-
-  if (stage === 'auth') {
-    return (
-      <AuthScreen
-        onContinue={(isNewUser) => setStage(isNewUser ? 'onboarding' : 'activation')}
-      />
-    );
-  }
 
   if (stage === 'activation') {
     return (

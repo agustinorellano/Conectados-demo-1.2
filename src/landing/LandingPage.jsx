@@ -132,9 +132,7 @@ function Navbar() {
 
           {/* Desktop CTA */}
           <div className="hidden items-center gap-3 md:flex">
-            <a href={appLink} className="text-[13px] font-medium transition" style={{ color: scrolled ? 'rgba(255,255,255,0.55)' : C.text }}>
-              Iniciar sesión
-            </a>
+            {/* "Iniciar sesión" oculto hasta tener login/registro real */}
             <a href={appLink}
               className="rounded-full px-4 py-2 text-[13px] font-semibold text-white transition hover:-translate-y-0.5"
               style={{ background: 'linear-gradient(135deg, #1871D8, #1459B0)', boxShadow: '0 4px 16px rgba(24,113,216,0.35)' }}>
@@ -186,11 +184,6 @@ function Navbar() {
                   {item}
                 </a>
               ))}
-              <div className="pt-3">
-                <a href={appLink} className="block text-center py-2.5 text-[13px] font-medium text-white/50">
-                  Iniciar sesión
-                </a>
-              </div>
             </div>
           </motion.div>
         )}

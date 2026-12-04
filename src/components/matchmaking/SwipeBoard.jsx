@@ -2,7 +2,7 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { createPortal } from 'react-dom';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import {
-  ArrowLeft, ArrowRight, BadgeCheck, Bookmark, ChevronDown, ChevronLeft, ChevronRight, ChevronUp, Heart, MapPin, RotateCcw,
+  ArrowLeft, ArrowRight, BadgeCheck, Bookmark, ChevronDown, ChevronLeft, ChevronRight, ChevronUp, MapPin, RotateCcw,
   Search, Share2, SlidersHorizontal, Star, Store, Tag, Users, UsersRound, X, Zap,
 } from 'lucide-react';
 import CompanyDetailModal from './CompanyDetailModal';
@@ -10,6 +10,7 @@ import MatchOverlay from './MatchOverlay';
 import SwipeHeader from './SwipeHeader';
 import CompanyCard from './CompanyCard';
 import ActionButtons from './ActionButtons';
+import { ConnectIcon, PassIcon } from '../icons/ConnectIcons';
 import { useTheme } from '../../context/ThemeContext';
 import { useEffectiveHeight } from '../../web/uiZoom';
 import { calculateMatchScore, shouldRevealCompany, willCreateMatch } from '../../utils/matchmaking';
@@ -838,7 +839,7 @@ function ExploreProfileCard({ company, p, actions, saved }) {
 
               <div className="flex shrink-0 items-center gap-2.5">
                 <button type="button" onClick={actions.onPass} className={square} style={{ ...tones.pass, width: sq, height: sq }} aria-label="Pasar" title="Pasar (←)">
-                  <X size={22} strokeWidth={2.4} />
+                  <PassIcon size={22} strokeWidth={2.4} />
                 </button>
                 <button type="button" onClick={actions.onSave} className={square} style={{ ...(saved ? tones.saved : tones.save), width: sq, height: sq }}
                   aria-label={saved ? 'Guardada' : 'Guardar'} title="Guardar (S)">
@@ -850,7 +851,7 @@ function ExploreProfileCard({ company, p, actions, saved }) {
                 <button type="button" onClick={actions.onLike} title="Conectar (→)"
                   className="flex shrink-0 items-center justify-center gap-2 rounded-[16px] px-5 text-white transition hover:-translate-y-0.5 hover:brightness-110 active:scale-95"
                   style={{ height: sq, background: 'linear-gradient(135deg, #455BE8, #2F43C8)', boxShadow: '0 10px 22px rgba(69,91,232,0.38)', fontSize: 15, fontWeight: 600, fontFamily: APPLE_FONT }}>
-                  <Heart size={20} strokeWidth={2.2} /> Conectar
+                  <ConnectIcon size={22} strokeWidth={2.2} /> Conectar
                 </button>
               </div>
             </div>

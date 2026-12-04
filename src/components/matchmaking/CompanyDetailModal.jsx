@@ -1,6 +1,7 @@
 import { AnimatePresence, motion, useMotionValue, useTransform } from 'framer-motion';
-import { Heart, MapPin, Share2, Star, X } from 'lucide-react';
+import { MapPin, Share2, Star, X } from 'lucide-react';
 import { useRef } from 'react';
+import { ConnectIcon } from '../icons/ConnectIcons';
 import { InstagramFeedModal } from '../shared/InstagramFeedPreview';
 
 /* ── Brand gradients per sector ─────────────────────────── */
@@ -317,8 +318,8 @@ function CompanyDetailModal({ company, onClose, onLike }) {
                 boxShadow: '0 8px 24px rgba(37,99,235,0.40)',
               }}
             >
-              <Heart className="h-4 w-4 fill-current" />
-              Dar LIKE
+              <ConnectIcon size={18} />
+              Conectar
             </motion.button>
             <motion.button
               type="button"
