@@ -141,10 +141,14 @@ export default function HeroSection() {
             alignItems: 'center',
           }}>
             <img
-              src="/mockup-swipe.png"
+              src="/mockup-swipe.webp"
               alt="App preview"
+              width={880}
+              height={1619}
+              fetchpriority="high"
               style={{
                 width: '100%',
+                height: 'auto',
                 maxWidth: 440,
                 objectFit: 'contain',
                 display: 'block',
@@ -178,7 +182,7 @@ export default function HeroSection() {
                 animate={{ x: [0, 36, 0] }}
                 transition={{ duration: 1.6, repeat: Infinity, repeatDelay: 0.8, ease: [0.4, 0, 0.2, 1] }}
               >
-                <img src="/hand-cursor.png" alt="" style={{ width: 56, height: 'auto', display: 'block' }} />
+                <img src="/hand-cursor.webp" alt="" width={112} height={112} style={{ width: 56, height: 'auto', display: 'block' }} />
               </motion.div>
             </motion.div>
 
@@ -201,10 +205,14 @@ export default function HeroSection() {
         {isMobile && (
           <motion.div {...fadeUp(0.55)} style={{ position: 'relative', display: 'flex', justifyContent: 'center' }}>
             <img
-              src="/mockup-swipe.png"
+              src="/mockup-swipe.webp"
               alt="App preview"
+              width={880}
+              height={1619}
+              fetchpriority="high"
               style={{
                 width: '80%',
+                height: 'auto',
                 maxWidth: 280,
                 objectFit: 'contain',
                 display: 'block',
